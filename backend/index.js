@@ -1,0 +1,36 @@
+import express from 'express';
+import cookieParser from 'cookie-parser';
+import cors from 'cors';
+import dotenv from 'dotenv';
+import userRouter from './routes/user.route.js';
+import companyRouter from './routes/company.route.js';
+import jobRouter from './routes/job.route.js';
+import applicationRouter from './routes/application.route.js';
+import connectDB from './utils/db.js';
+dotenv.config();
+const PORT = process.env.PORT || 3000;
+const app = express();
+
+//middlewares
+app.use(express.json());
+app.use(express.urlencoded({extended:true}));
+app.use(cookieParser());
+const corsOption = {
+    origin:'http://localhost:5173',
+    credentials:true
+}
+app.use(cors(corsOption));
+
+app.get("/", (req, res) => {
+    res.send("Welcome to the home page")
+})
+
+//API
+app.use("/api/v1/user", userRouter);
+app.use("/api/v1/company", companyRouter);
+app.use("/api/v1/job", jobRouter);
+app.use("/api/v1/application", applicationRouter);
+app.listen(PORT, () => {
+    connectDB();
+    console.log(`Server is running on port ${PORT}`);
+})
