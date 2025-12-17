@@ -24,8 +24,12 @@ const ViewProfile = () => {
           {/* PROFILE IMAGE */}
           <div className="h-20 w-20 rounded-full overflow-hidden border">
             <img
-              src="https://img.freepik.com/premium-vector/creative-elegant-abstract-minimalistic-logo-design-vector-any-brand-company_1253202-137644.jpg?semt=ais_hybrid&w=740&q=80"
-              alt=""
+              src={
+                        user?.profile?.profilePhoto
+                          ? user.profile.profilePhoto
+                          : "/default-avatar.png"
+                      }
+              alt="User"
               className="h-full w-full object-cover"
             />
           </div>

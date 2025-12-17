@@ -12,6 +12,14 @@ export const register = async (req, res) => {
         success: false,
       });
     }
+    const file = req.file;
+    const fileUri = getDataUri(file);
+    const cloudResponse = await cloudinary.uploader.upload(fileUri.content);
+    const fileUrl = cloudResponse.secure_url;
+    if (!file) {
+  return res.status(400).json({ message: "Profile image required", success: false });
+}
+
     //check if user exists ?
     const user = await User.findOne({ email });
     if (user) {
@@ -28,6 +36,9 @@ export const register = async (req, res) => {
       password: hashedPassword,
       phoneNumber,
       role,
+      profile: {
+  profilePhoto: fileUrl
+      },
     });
     return res.status(201).json({
       message: "Account created successfully",
@@ -87,6 +98,7 @@ export const login = async (req, res) => {
       role: user.role,
       profile: user.profile,
     };
+console.log("LOGIN USER DATA:", userData);
     return res
       .status(200)
       .cookie("token", token, {
@@ -103,7 +115,6 @@ export const login = async (req, res) => {
     console.log(error);
   }
 };
-
 //logout
 export const logout = async (req, res) => {
   try {

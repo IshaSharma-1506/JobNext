@@ -22,7 +22,6 @@ const Login = () => {
   }
   const submitHandler = async (e) => {
     e.preventDefault();
-    console.log("Sending → ", input);
 
     try {
       dispatch(setLoading(true));
@@ -139,8 +138,6 @@ const Login = () => {
             Login
           </button>
           }
-
-          
         </form>
 
         {/* Divider */}

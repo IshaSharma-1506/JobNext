@@ -1,3 +1,4 @@
+import useGetAllJobs from "@/hooks/useGetAllJobs";
 import JobCarousel from "../CategoryCarousel";
 import Footer from "../Footer";
 import HeroSection from "../HeroSection";
@@ -6,6 +7,7 @@ import MiddleSection from "../MiddleSection";
 import Navbar from "../shared/Navbar";
 
 const Home = () => {
+  useGetAllJobs();
   return (
     <div>
       <Navbar />

@@ -7,8 +7,9 @@ import { useDispatch, useSelector } from "react-redux";
 import store from "../../redux/store";
 import { setLoading } from "../../redux/authSlice";
 import { Loader2 } from "lucide-react";
+import { useEffect } from "react";
 function Signup() {
-  const {loading} = useSelector(store => store.auth)
+  const {loading, user} = useSelector(store => store.auth)
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const [input, setInput] = useState({
@@ -16,20 +17,31 @@ function Signup() {
     email:"",
     password:"",
     phoneNumber:"",
-    role:""
+    role:"",
+    file:"",
   });
   const eventChangeHandler = (e) => {
      console.log(e.target.name, e.target.value);
     setInput({...input, [e.target.name]:e.target.value})
   }
+  const changeFileHandler = (e) => {
+    setInput({ ...input, file: e.target.files?.[0] });
+  }
   const submitHandler = async (e) => {
     e.preventDefault();
+     const formData = new FormData();    //formdata object
+        formData.append("fullname", input.fullname);
+        formData.append("email", input.email);
+        formData.append("phoneNumber", input.phoneNumber);
+        formData.append("password", input.password);
+        formData.append("role", input.role);
+        if (input.file) {
+            formData.append("file", input.file);
+        }
     try {
       dispatch(setLoading(true));
-    const res = await axios.post(`${USER_API_END_POINT}/register`, input, {
-      headers: {
-        "Content-Type": "application/json"
-      },
+    const res = await axios.post(`${USER_API_END_POINT}/register`, formData, {
+      headers: { 'Content-Type': "multipart/form-data" },
       withCredentials: true
     });
     if(res.data.success){
@@ -47,6 +59,11 @@ function Signup() {
       dispatch(setLoading(false));
     }
   }
+   useEffect(()=>{
+        if(user){
+            navigate("/");
+        }
+    },[])
   return (
     <>
       <div className="flex items-center justify-center min-h-screen bg-linear-to-br from-[#e8fff4] to-white px-4">
@@ -150,6 +167,18 @@ function Signup() {
                 <span className="text-gray-700">Recruiter</span>
               </label>
             </div>
+
+            {/* Phone Number */}
+          <div className="mb-5">
+            <label className="block mb-1 text-gray-700 font-medium">
+              Profile
+            </label>
+            <input
+              type="file"
+              accept="image/*"
+              onChange={changeFileHandler}
+              className="cursor-pointer focus:ring-2 focus:ring-[#0EB570] focus:border-[#0EB570]"/>
+          </div>
           </div>
 
           {/* Signup Button */}

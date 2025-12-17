@@ -11,6 +11,8 @@ dotenv.config();
 const PORT = process.env.PORT || 3000;
 const app = express();
 
+connectDB();
+
 //middlewares
 app.use(express.json());
 app.use(express.urlencoded({extended:true}));
@@ -31,6 +33,5 @@ app.use("/api/v1/company", companyRouter);
 app.use("/api/v1/job", jobRouter);
 app.use("/api/v1/application", applicationRouter);
 app.listen(PORT, () => {
-    connectDB();
     console.log(`Server is running on port ${PORT}`);
 })
